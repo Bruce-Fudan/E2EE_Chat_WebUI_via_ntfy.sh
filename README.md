@@ -1,6 +1,6 @@
-> 请勿将该服务用于任何违反所在地区法律的行为。
+> 请勿利用本服务从事任何违反您所在地区法律的行为。
 >
-> Do not use this service for any activity that violates the laws of your jurisdiction.
+> Do not use this service to engage in any activity that violates the laws of your jurisdiction.
 
 # E2EE Chat on ntfy
 
