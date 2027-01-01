@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ntfy.envs.net https://ntfy.tedomum.fr https://ntfy-me.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>E2EE Chat · ntfy</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="app">
+    <!-- 设置 / 进入对话 -->
+    <section id="setup" class="card">
+      <h1>端到端加密聊天</h1>
+      <p class="sub">纯静态网页 · 消息经公共 ntfy 中继转发 · 服务器只看到密文</p>
+
+      <label for="myId">我的 ID</label>
+      <div class="row">
+        <input id="myId" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="48" aria-describedby="myIdHint">
+        <button id="copyMyId" type="button" class="ghost">复制</button>
+      </div>
+      <div class="row wrap">
+        <button id="copyInvite" type="button" class="ghost small">复制邀请链接</button>
+        <button id="regenId" type="button" class="ghost small">换新 ID</button>
+      </div>
+      <p id="myIdHint" class="hint">ID 就是密钥，只发给你要聊的人，不要公开。下次回到本页面会自动记住它；换设备时把它带上即可。</p>
+
+      <label for="peerId">对方 ID</label>
+      <input id="peerId" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="48" placeholder="粘贴对方的 ID">
+
+      <label for="passphrase">口令 <span class="optional">（可选，双方必须填得一样）</span></label>
+      <input id="passphrase" type="password" autocomplete="off" placeholder="留空表示不使用口令">
+
+      <p id="setupError" class="error" role="alert" hidden></p>
+      <button id="startBtn" type="button" class="primary">开始对话</button>
+
+      <details class="about">
+        <summary>原理与安全说明</summary>
+        <ul>
+          <li><strong>身份即密钥</strong>：ID 是 128 位随机数，只在你和对方之间交换，不要公开贴出。</li>
+          <li><strong>加密</strong>：两个 ID（加可选口令）经 HKDF 派生出会话 topic 与 AES-256-GCM 密钥，消息在本机加密后才发出。</li>
+          <li><strong>传输</strong>：消息同时发往 3 个公共 ntfy 实例（envs.net、tedomum.fr、ntfy-me.com），并同时订阅这 3 个实例、按消息 ID 去重。</li>
+          <li><strong>不留痕</strong>：聊天记录和口令都不保存。刷新后只回放中继缓存（约 12 小时）内的消息，更早的会消失。</li>
+          <li><strong>限制</strong>：知道两个 ID（和口令）的人就能解密和发言；没有前向保密；中继运营者能看到 topic、时间、IP 等元数据；公共中继由志愿者或第三方运营，可用性不保证。</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 聊天 -->
+    <section id="chat" class="chat" hidden>
+      <header class="chatbar">
+        <button id="leaveBtn" type="button" class="ghost" title="退出对话" aria-label="退出对话">←</button>
+        <div class="who">
+          <span id="peerLabel" class="mono"></span>
+          <span id="status" class="status" data-state="wait">连接中…</span>
+        </div>
+        <button id="copyInvite2" type="button" class="ghost small">邀请链接</button>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="输入消息…（Enter 发送，Shift+Enter 换行）" maxlength="4000" aria-label="消息输入框"></textarea>
+        <button id="sendBtn" type="button" class="primary">发送</button>
+      </div>
+      <p id="chatError" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
