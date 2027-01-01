@@ -224,6 +224,14 @@ details.about li {
   margin-bottom: 6px;
 }
 
+.notice {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
 /* ---------- 聊天页 ---------- */
 
 .chat {

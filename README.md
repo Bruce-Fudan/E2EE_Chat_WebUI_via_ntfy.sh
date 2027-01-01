@@ -1,3 +1,7 @@
+> 请勿将该服务用于任何违反所在地区法律的行为。
+>
+> Do not use this service for any activity that violates the laws of your jurisdiction.
+
 # E2EE Chat on ntfy
 
 端到端加密的双人聊天网页，打开即用，无需安装或注册：
