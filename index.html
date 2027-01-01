@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ntfy.envs.net https://ntfy.tedomum.fr https://ntfy-me.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://ntfy.envs.net https://ntfy.tedomum.fr https://ntfy-me.com https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>E2EE Chat · ntfy</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5bedabf74a24acbb6305fdcfc483bcf"}'></script>
 </head>
 <body>
   <main id="app">
@@ -47,6 +48,7 @@
           <li><strong>限制</strong>：知道两个 ID（和口令）的人就能解密和发言；没有前向保密；中继运营者能看到 topic、时间、IP 等元数据；公共中继由志愿者或第三方运营，可用性不保证。</li>
         </ul>
       </details>
+      <p class="hint">本站使用 Cloudflare Web Analytics 记录匿名访客信息，用于基础统计。</p>
 
       <p class="notice">请勿利用本服务从事任何违反您所在地区法律的行为。</p>
     </section>
